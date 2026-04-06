@@ -1,0 +1,39 @@
+name: Build Windows EXE Project 2
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-windows-project-2.yml"
+      - "Desktop/наш проект 2/**"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: Desktop/наш проект 2
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Desktop/наш проект 2/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows app
+        run: npm run build
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EggArena-project-2-windows-exe
+          path: Desktop/наш проект 2/EggArena-win32-x64/**
