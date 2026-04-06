@@ -1,0 +1,57 @@
+{
+  "name": "para",
+  "version": "1.0.0",
+  "description": "EggArena desktop game",
+  "main": "index.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "npm run build:mac",
+    "build:mac": "electron-builder --mac dir --publish never",
+    "build:win": "electron-builder --win nsis --publish never"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "socket.io": "^2.3.0"
+  },
+  "devDependencies": {
+    "electron": "41.1.1",
+    "electron-builder": "26.8.1"
+  },
+  "build": {
+    "appId": "com.eggarena.desktop",
+    "productName": "EggArena",
+    "asar": true,
+    "files": [
+      "index.js",
+      "public/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "identity": null,
+      "target": [
+        "dir"
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "logo.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
