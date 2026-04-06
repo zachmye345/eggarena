@@ -3,6 +3,7 @@ name: Build Windows EXE
 on:
   push:
     paths:
+      - ".github/workflows/build-windows.yml"
       - "Desktop/наш проект/**"
   workflow_dispatch:
 
